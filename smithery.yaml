@@ -1,0 +1,19 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    required:
+      - serqoApiKey
+    properties:
+      serqoApiKey:
+        type: string
+        title: Serqo API Key
+        description: Your Serqo API key (create one at https://serqo.io/console/keys).
+  commandFunction: |-
+    (config) => ({
+      command: "npx",
+      args: ["-y", "serqo-mcp-server"],
+      env: {
+        SERQO_API_KEY: config.serqoApiKey
+      }
+    })

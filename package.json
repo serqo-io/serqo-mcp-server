@@ -1,0 +1,57 @@
+{
+  "name": "serqo-mcp-server",
+  "version": "0.1.0",
+  "description": "Official Model Context Protocol (MCP) server for the Serqo Google & Bing SERP API",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "mcp-server",
+    "serp",
+    "serp-api",
+    "google-search",
+    "bing-search",
+    "ai-agents",
+    "cursor",
+    "claude"
+  ],
+  "homepage": "https://serqo.io",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/serqo-io/serqo-mcp-server.git"
+  },
+  "bugs": {
+    "url": "https://github.com/serqo-io/serqo-mcp-server/issues"
+  },
+  "author": {
+    "name": "Serqo",
+    "url": "https://serqo.io"
+  },
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "serqo-mcp-server": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "smithery.yaml"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build && node --test test/*.test.ts",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0"
+  }
+}
